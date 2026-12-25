@@ -1,0 +1,12 @@
+node_modules
+dist
+.env.local
+*.log
+
+# Local source material, not needed by the site
+Demand Automation.zip
+Client_Website_Content_Analysis_and_Final_Copy.docx
+
+# Internal client notes (repository is public)
+PROJECT-STATUS.md
+CONTENT-CHECKLIST.md

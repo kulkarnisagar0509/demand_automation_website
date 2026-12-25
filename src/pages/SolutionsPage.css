@@ -1,0 +1,122 @@
+/* Solutions hub: each solution is one linked tile (photo, number, title, one line). This is
+   the one place on the inner pages that uses cards: they are the navigation itself. */
+.sol-index {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 700px) {
+  .sol-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .sol-index--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sol-index--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sol-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  background: var(--color-white);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--dur-med) ease, box-shadow var(--dur-med) ease, transform var(--dur-med) var(--ease-out);
+}
+
+.sol-card__photo {
+  aspect-ratio: 16 / 10;
+}
+
+.sol-card__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+.sol-card__no {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.sol-card__title {
+  padding-right: 2.5rem;
+  color: var(--color-heading);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.22;
+  transition: color var(--dur-fast) ease;
+}
+
+.sol-card__text {
+  color: var(--color-body);
+  font-size: var(--fs-small);
+}
+
+.sol-card__arrow {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  color: var(--color-heading);
+  transition: background-color var(--dur-med) ease, color var(--dur-med) ease, box-shadow var(--dur-med) ease;
+}
+
+.sol-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.sol-card:hover .sol-card__title {
+  color: var(--color-primary);
+}
+
+.sol-card:hover .sol-card__arrow {
+  background: var(--color-primary);
+  box-shadow: none;
+  color: var(--color-white);
+}
+
+.sol-card:hover .photo img {
+  transform: scale(1.04);
+}
+
+/* A group of two runs as wide horizontal tiles so the photos stay a sensible size. */
+@media (min-width: 1100px) {
+  .sol-index--2 .sol-card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: none;
+  }
+
+  .sol-index--2 .sol-card__photo {
+    aspect-ratio: auto;
+    min-height: 220px;
+    height: 100%;
+  }
+
+  .sol-index--2 .sol-card__body {
+    align-content: center;
+    padding-block: var(--space-6) var(--space-8);
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/Default.aspx", "destination": "/", "permanent": true },
+    { "source": "/AboutUs.aspx", "destination": "/about-us/", "permanent": true },
+    { "source": "/Product.aspx", "destination": "/solutions/automation-products-supply/", "permanent": true },
+    { "source": "/Gallery.aspx", "destination": "/solutions/", "permanent": true },
+    { "source": "/IntegratedSupply.aspx", "destination": "/solutions/automation-products-supply/", "permanent": true },
+    { "source": "/AutomationService.aspx", "destination": "/solutions/automation-services/", "permanent": true },
+    { "source": "/plc-panels-programming.aspx", "destination": "/solutions/plc-control-panels/", "permanent": true },
+    { "source": "/Conveyor-spm-machines.aspx", "destination": "/solutions/conveyor-systems/", "permanent": true },
+    { "source": "/AssemblyLines.aspx", "destination": "/solutions/assembly-lines/", "permanent": true },
+    { "source": "/VFD-Control-Panel.aspx", "destination": "/solutions/vfd-control-panels/", "permanent": true },
+    { "source": "/ContactUs.aspx", "destination": "/contact/", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
+}

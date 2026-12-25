@@ -1,0 +1,155 @@
+.btn {
+  --btn-h: 52px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--btn-h);
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-sm);
+  font-weight: 640;
+  font-stretch: var(--stretch-ui);
+  font-size: 0.975rem;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out),
+    color var(--dur-med) var(--ease-out),
+    transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out);
+}
+
+.btn--sm {
+  --btn-h: 44px;
+  padding: 0 18px;
+  font-size: 0.925rem;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 90ms;
+}
+
+/* Split control: the end icon sits in its own inset cell, which turns gold on hover
+   while the arrow slides. One recognisable CTA shape across the site. */
+.btn--split {
+  gap: 16px;
+  padding-right: 6px;
+}
+
+.btn--sm.btn--split {
+  padding-right: 5px;
+}
+
+.btn__end {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--btn-h) - 12px);
+  height: calc(var(--btn-h) - 12px);
+  border-radius: calc(var(--r-sm) - 4px);
+  background: rgb(255 255 255 / 0.14);
+  overflow: hidden;
+  transition: background-color var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out);
+}
+
+.btn--sm .btn__end {
+  width: calc(var(--btn-h) - 10px);
+  height: calc(var(--btn-h) - 10px);
+}
+
+.btn__end svg {
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.btn:hover .btn__end {
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+.btn:hover .btn__end svg {
+  animation: btn-arrow 420ms var(--ease-out);
+}
+
+@keyframes btn-arrow {
+  45% {
+    transform: translateX(140%);
+  }
+  46% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.btn--outline-dark .btn__end {
+  background: var(--color-light);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset, 0 6px 16px -10px rgb(7 86 181 / 0.7);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-white);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset, var(--shadow-blue);
+}
+
+.btn--outline-light {
+  border-color: rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--color-white);
+}
+
+.btn--outline-light:hover {
+  border-color: var(--color-white);
+  background: var(--color-white);
+  color: var(--color-charcoal);
+}
+
+.btn--outline-dark {
+  border-color: rgb(23 25 28 / 0.3);
+  background: var(--color-white);
+  color: var(--color-charcoal);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--outline-dark:hover {
+  border-color: var(--color-charcoal);
+  background: var(--color-charcoal);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  opacity: 0.75;
+  cursor: progress;
+  transform: none;
+}
+
+@media (hover: none) {
+  .btn:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}

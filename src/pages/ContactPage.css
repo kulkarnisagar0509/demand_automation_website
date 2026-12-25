@@ -1,0 +1,107 @@
+.contact__layout {
+  display: grid;
+  gap: var(--stack-gap);
+}
+
+@media (min-width: 1024px) {
+  .contact__layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--grid-gap);
+    align-items: start;
+  }
+}
+
+/* Contact rows between hairlines, no boxes. */
+.contact__list {
+  margin: clamp(1.5rem, 1rem + 1.5vw, 2.5rem) 0 0;
+  border-top: 2px solid var(--color-heading);
+}
+
+.contact__list > div {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact__list dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-muted);
+}
+
+.contact__list dt svg {
+  color: var(--color-gold);
+}
+
+.contact__list dd {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  font-stretch: var(--stretch-ui);
+}
+
+.contact__list dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--color-heading);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 0.25em;
+  transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease;
+}
+
+.contact__list dd a:hover {
+  color: var(--color-primary);
+  text-decoration-color: currentColor;
+}
+
+.contact__list address {
+  font-style: normal;
+  line-height: 1.45;
+}
+
+.contact__list dd a.contact__map {
+  gap: 6px;
+  color: var(--color-primary);
+  font-size: var(--fs-small);
+  font-weight: 620;
+}
+
+.contact__gst {
+  font-family: var(--font-mono);
+  font-weight: 500 !important;
+  letter-spacing: 0.04em;
+}
+
+.contact__visit {
+  margin-top: var(--space-7);
+}
+
+.contact__visit-title {
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+}
+
+.contact__visit p {
+  margin-top: var(--space-3);
+  max-width: 46ch;
+}
+
+/* The form is the white card already used on the homepage; a lighter shadow suits the light panel. */
+.contact__form .quote-form {
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--color-border);
+}
+
+
+/* Phones and tablets: the form first, contact details after it. */
+@media (max-width: 1023px) {
+  .contact__form {
+    order: -1;
+  }
+}

@@ -1,0 +1,29 @@
+/* Review-only marker. Deliberately loud so nothing unconfirmed slips into a launch unnoticed. */
+.draft {
+  outline: 1.5px dashed #c026d3;
+  outline-offset: 3px;
+  border-radius: 4px;
+  cursor: help;
+}
+
+.draft--block {
+  display: block;
+}
+
+.draft__tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  vertical-align: middle;
+  border-radius: 4px;
+  background: #c026d3;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

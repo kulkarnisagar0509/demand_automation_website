@@ -1,0 +1,112 @@
+For your updated Demand Automation logo, I recommend a premium industrial color theme using electric blue, deep charcoal, white, and a controlled gold accent. The gold triangle in your logo is a distinctive detail, so the website should carry it through subtly without overpowering the blue-and-black identity.
+1. Final website color palette
+
+Electric Industrial Blue
+Primary
+
+#0756B5
+Primary buttons, links, active navigation, icons and key brand highlights.
+  Copy HEX
+
+
+
+Deep Industrial Charcoal
+#17191C
+Hero sections, footer, navigation, bold headings and premium dark panels.
+ Copy HEX
+
+
+
+Pure White
+#FFFFFF
+Main content backgrounds, clean layouts, cards and negative space.
+ Copy HEX
+
+
+
+Technical Light Gray
+#F2F5F9
+Alternate sections, service cards, feature grids and subtle page backgrounds.
+ Copy HEX
+
+
+
+Engineering Gold
+#D99A00
+Small premium accents, selected indicators and details inspired by the logo's gold triangle.
+ Copy HEX
+
+
+
+Steel Gray
+#64748B
+Body text, supporting descriptions, technical specifications and secondary labels.
+
+
+
+3. Color distribution
+Charcoal and dark sections
+
+35%
+
+
+
+
+White content areas
+
+30%
+
+
+
+
+Light gray sections
+
+20%
+
+
+
+
+Brand blue
+
+13%
+
+
+
+
+Gold accents
+
+2%
+
+
+
+
+
+4. Implementation-ready CSS variables
+Copy this palette directly into your website's global CSS.
+
+:root {
+  /* Brand */
+  --color-primary: #0756B5;
+  --color-primary-hover: #06458F;
+  --color-charcoal: #17191C;
+  --color-gold: #D99A00;
+
+  /* Surfaces */
+  --color-white: #FFFFFF;
+  --color-light: #F2F5F9;
+  --color-border: #D8DEE6;
+
+  /* Typography */
+  --color-heading: #17191C;
+  --color-body: #475569;
+  --color-muted: #64748B;
+
+  /* Dark sections */
+  --color-dark-surface: #22262B;
+  --color-dark-border: #353A40;
+  --color-dark-text: #FFFFFF;
+}
+
+
+
+My final recommendation: Keep charcoal and blue as the dominant brand colors, use white and light gray to maintain readability, and reserve gold for tiny, deliberate highlights. This will connect the website to your exact logo while giving Demand Automation a premium, technically credible industrial identity.

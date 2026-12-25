@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Add each internal page here as it goes live. Domain must match VITE_SITE_URL. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://demandautomation.in/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/privacy-policy/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://demandautomation.in/terms-of-use/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://demandautomation.in/about-us/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/solutions/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/solutions/plc-control-panels/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/solutions/vfd-control-panels/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/solutions/electrical-control-panels/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/solutions/hmi-scada-remote-monitoring/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/solutions/conveyor-systems/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/solutions/special-purpose-machines/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/solutions/assembly-lines/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/solutions/automation-services/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/solutions/automation-products-supply/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/industries/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/faqs/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://demandautomation.in/contact/</loc><lastmod>2026-10-23</lastmod></url>
+</urlset>

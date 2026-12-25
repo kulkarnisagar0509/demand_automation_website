@@ -1,0 +1,12 @@
+# Netlify / Cloudflare Pages. Legacy ASP.NET URLs from the current site (301).
+/Default.aspx                 /                                            301
+/AboutUs.aspx                 /about-us/                                   301
+/Product.aspx                 /solutions/automation-products-supply/       301
+/Gallery.aspx                 /solutions/                                  301
+/IntegratedSupply.aspx        /solutions/automation-products-supply/       301
+/AutomationService.aspx       /solutions/automation-services/              301
+/plc-panels-programming.aspx  /solutions/plc-control-panels/               301
+/Conveyor-spm-machines.aspx   /solutions/conveyor-systems/                 301
+/AssemblyLines.aspx           /solutions/assembly-lines/                   301
+/VFD-Control-Panel.aspx       /solutions/vfd-control-panels/               301
+/ContactUs.aspx               /contact/                                    301

@@ -1,0 +1,170 @@
+.site-footer {
+  position: relative;
+  margin: var(--panel-inset) var(--panel-inset) 0;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  background: var(--color-charcoal);
+  color: var(--color-dark-text-soft);
+  padding-top: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+  font-size: 0.9375rem;
+  overflow: hidden;
+}
+
+/* Thin brand-blue line along the top curve. */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+}
+
+.site-footer a {
+  color: var(--color-dark-text-soft);
+  text-decoration: none;
+  transition: color var(--dur-fast) ease, transform var(--dur-med) var(--ease-out);
+}
+
+.site-footer a:hover {
+  color: var(--color-white);
+}
+
+.site-footer__col a:hover {
+  transform: translateX(4px);
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--space-7) var(--space-6);
+}
+
+/* The logo's black lettering needs a light plate on the dark footer. */
+.site-footer__brand {
+  display: inline-flex;
+  padding: 12px 16px;
+  border-radius: var(--r-sm);
+  background: var(--color-white);
+  margin-bottom: var(--space-5);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.site-footer__brand:hover {
+  transform: translateY(-2px) !important;
+}
+
+.site-footer__brand:hover {
+  text-decoration: none !important;
+}
+
+.site-footer__about p {
+  max-width: 44ch;
+}
+
+.site-footer__heading {
+  margin-bottom: var(--space-4);
+  color: var(--color-dark-text);
+  font-size: var(--fs-label);
+}
+
+.site-footer__col li + li {
+  margin-top: var(--space-2);
+}
+
+.site-footer__col a {
+  display: inline-block;
+  padding-block: 3px;
+}
+
+.site-footer__contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.site-footer__contact li + li {
+  margin-top: var(--space-4);
+}
+
+.site-footer__contact svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-gold);
+}
+
+.site-footer__contact a:hover {
+  transform: none;
+}
+
+.site-footer__contact address {
+  font-style: normal;
+}
+
+.site-footer__contact a {
+  overflow-wrap: anywhere;
+}
+
+.site-footer__gst {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+}
+
+.site-footer__gst .label {
+  color: var(--color-dark-text-faint);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+  padding-block: var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-dark-border);
+  font-size: var(--fs-small);
+  color: var(--color-dark-text-faint);
+}
+
+.site-footer__legal {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.site-footer__legal a {
+  display: inline-block;
+  padding-block: 8px;
+}
+
+.site-footer__tm {
+  flex-basis: 100%;
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 640px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer__about {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.3fr);
+    gap: clamp(2rem, 1rem + 2.5vw, 4rem);
+  }
+
+  .site-footer__about {
+    grid-column: auto;
+  }
+}
+
+/* Room for the floating WhatsApp button so it never covers the footer's last line. */
+@media (max-width: 767px) {
+  .site-footer__bottom {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}

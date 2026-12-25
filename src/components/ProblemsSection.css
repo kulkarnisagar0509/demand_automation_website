@@ -1,0 +1,390 @@
+/* Problem explorer. Desktop (900px+): heading and problem list share the left column, the
+   shared photo + explanation panel spans the right, so both columns carry similar weight.
+   Phones: heading, then the same items as an accordion. */
+@media (min-width: 900px) {
+  .problems__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--grid-gap);
+  }
+
+  .problems__layout > .section-head {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: var(--space-6);
+  }
+
+  /* Let the list and panel sit directly in the section grid. */
+  .problems__explorer,
+  .explorer {
+    display: contents;
+  }
+
+  .explorer__list {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .explorer__panel {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+}
+
+/* List of problems: one white sheet, entries divided by hairlines. */
+.explorer__list {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.explorer__tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr 20px;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 88px;
+  padding: 20px 8px 20px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-body);
+  text-align: left;
+  transition: background-color var(--dur-med) ease, color var(--dur-fast) ease;
+}
+
+/* Selected marker: a blue bar on the left edge that grows into place. */
+.explorer__tab::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 0;
+  background: var(--color-primary);
+  transform: scaleY(0);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.explorer__num {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  transition: color var(--dur-fast) ease;
+}
+
+.explorer__label {
+  color: var(--color-heading);
+  font-size: 1.125rem;
+  font-weight: 640;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.3;
+}
+
+.explorer__chev {
+  color: var(--color-muted);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--dur-med) ease, transform var(--dur-med) var(--ease-out), color var(--dur-fast) ease;
+}
+
+.explorer__tab:last-child {
+  border-bottom: 0;
+}
+
+.explorer__tab:hover {
+  background: var(--color-light);
+}
+
+.explorer__tab:hover .explorer__chev {
+  opacity: 1;
+  transform: none;
+}
+
+.explorer__tab.is-active {
+  background: var(--color-primary-tint);
+}
+
+.explorer__tab.is-active::before {
+  transform: scaleY(1);
+}
+
+.explorer__tab.is-active .explorer__num,
+.explorer__tab.is-active .explorer__label {
+  color: var(--color-primary);
+}
+
+.explorer__tab.is-active .explorer__chev {
+  opacity: 1;
+  transform: rotate(45deg);
+  color: var(--color-primary);
+}
+
+.explorer__tab:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Shared content area: a white sheet holding the photo and the explanation. */
+.explorer__panel {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+.explorer__media {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  border-radius: calc(var(--r-lg) - 8px);
+  background: var(--color-charcoal);
+}
+
+.explorer__photo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.explorer__photo img {
+  transform: scale(1.04);
+  transition: transform 900ms var(--ease-out);
+}
+
+.explorer__photo.is-active {
+  opacity: 1;
+}
+
+.explorer__photo.is-active img {
+  transform: none;
+}
+
+.explorer__content {
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem) clamp(0.75rem, 0.5rem + 1vw, 1.5rem) clamp(0.75rem, 0.5rem + 0.8vw, 1.25rem);
+}
+
+.explorer__kicker,
+.explorer__solution-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.explorer__kicker {
+  margin-bottom: var(--space-2);
+}
+
+.explorer__title {
+  max-width: 28ch;
+  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem);
+  font-weight: 720;
+  font-stretch: var(--stretch-display);
+  line-height: 1.18;
+}
+
+.explorer__text {
+  margin-top: var(--space-4);
+  max-width: 60ch;
+  color: var(--color-body);
+}
+
+/* The matching service, set off by a gold-marked rule rather than a box. */
+.explorer__solution {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.explorer__solution-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-2);
+  color: var(--color-primary);
+  font-size: 1.1875rem;
+  font-weight: 680;
+  font-stretch: var(--stretch-ui);
+  text-decoration: underline;
+  text-decoration-color: rgb(7 86 181 / 0.3);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--dur-fast) ease;
+}
+
+.explorer__solution-link svg {
+  flex: none;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.explorer__solution-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.explorer__solution-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.explorer__solution-text {
+  margin-top: var(--space-2);
+  max-width: 56ch;
+  color: var(--color-body);
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .explorer__content {
+    animation: explorer-in 420ms var(--ease-out) both;
+  }
+}
+
+@keyframes explorer-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Mobile accordion */
+.explorer-acc {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.explorer-acc__item + .explorer-acc__item {
+  border-top: 1px solid var(--color-border);
+}
+
+.explorer-acc__item.is-open {
+  box-shadow: inset 4px 0 0 var(--color-primary);
+}
+
+.explorer-acc__trigger {
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.explorer-acc__trigger .explorer__label {
+  font-size: 1.0625rem;
+}
+
+.explorer-acc__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  background: var(--color-white);
+  color: var(--color-heading);
+  transition: transform var(--dur-med) var(--ease-out), background-color var(--dur-med) ease, color var(--dur-med) ease;
+}
+
+.explorer-acc__item.is-open .explorer__num,
+.explorer-acc__item.is-open .explorer__label {
+  color: var(--color-primary);
+}
+
+.explorer-acc__item.is-open .explorer-acc__icon {
+  transform: rotate(45deg);
+  background: var(--color-primary);
+  box-shadow: none;
+  color: var(--color-white);
+}
+
+/* Collapsed panels are visibility:hidden so they leave the accessibility tree. */
+.explorer-acc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--dur-med) var(--ease-out), visibility 0s linear var(--dur-med);
+}
+
+.explorer-acc__item.is-open .explorer-acc__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 340ms var(--ease-out), visibility 0s;
+}
+
+.explorer-acc__inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 16px;
+}
+
+.explorer-acc__item.is-open .explorer-acc__inner {
+  padding-bottom: var(--space-5);
+}
+
+/* Each open problem leads with its photo, as the desktop panel does. */
+.explorer-acc__photo {
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--space-4);
+  border-radius: var(--r-sm, 8px);
+  background: var(--color-charcoal);
+}
+
+.explorer-acc__title {
+  color: var(--color-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-stretch: var(--stretch-display);
+  line-height: 1.25;
+}
+
+.explorer-acc__inner .explorer__text {
+  margin-top: var(--space-3);
+}
+
+/* The service link wraps on narrow screens; keep its arrow on the last word, not floating right. */
+.explorer-acc__inner .explorer__solution-link {
+  display: block;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.explorer-acc__inner .explorer__solution-link svg {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+}
+
+@media (max-width: 479px) {
+  .explorer-acc__trigger {
+    grid-template-columns: 28px 1fr 34px;
+    gap: var(--space-2);
+    padding: 14px 14px 14px 16px;
+  }
+
+  .explorer-acc__trigger .explorer__label {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,120 @@
+/* Demand Automation design tokens.
+   Brand palette is locked (see "Demand Color.txt"); do not add new brand hues.
+   Derived values below are tints of those colours for local contrast needs only. */
+:root {
+  /* Primary brand colours */
+  --color-primary: #0756B5;
+  --color-primary-hover: #06458F;
+  --color-charcoal: #17191C;
+  --color-gold: #D99A00;
+
+  /* Surfaces */
+  --color-white: #FFFFFF;
+  --color-light: #F2F5F9;
+  --color-border: #C8D1DC;          /* hairlines and input edges: visible on white and on light gray */
+
+  /* Typography */
+  --color-heading: #17191C;
+  --color-body: #475569;
+  --color-muted: #64748B;           /* Steel Gray: secondary text on white */
+  --color-muted-on-light: #4F5B6D;  /* darker steel for small labels on light gray (AA at 13px) */
+
+  /* Dark sections */
+  --color-dark-surface: #22262B;
+  --color-dark-border: #353A40;
+  --color-dark-text: #FFFFFF;
+
+  /* Derived (local contrast treatments) */
+  --color-dark-text-soft: rgb(255 255 255 / 0.8);    /* 11:1 on charcoal */
+  --color-dark-text-faint: rgb(255 255 255 / 0.64);  /* 7.4:1 on charcoal, labels only */
+  --color-dark-line: rgb(255 255 255 / 0.12);        /* visible hairlines and card edges on charcoal */
+  --color-card-line: var(--color-border);            /* card edge on white / light gray */
+  --color-primary-tint: rgb(7 86 181 / 0.08);
+  --color-gold-tint: rgb(217 154 0 / 0.14);
+  --color-focus-dark: var(--color-gold);
+
+  /* Functional status colours (form feedback only) */
+  --color-error: #B42318;
+  --color-error-tint: #FEF3F2;
+  --color-success: #067647;
+  --color-success-tint: #ECFDF3;
+
+  /* Type */
+  --font-sans: 'Archivo Variable', 'Archivo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --stretch-display: 108%;
+  --stretch-ui: 104%;
+
+  --fs-h1: clamp(2.125rem, 1.5rem + 2.4vw, 3.75rem);   /* 34px phone, ~42 tablet, ~59 at 1440 */
+  --fs-display: clamp(2.25rem, 1.55rem + 2.2vw, 3.5rem); /* hero: 36px phone to 56px desktop */
+  --fs-h2: clamp(2rem, 1.45rem + 1.6vw, 2.875rem);     /* 32-46px */
+  --fs-h3: clamp(1.1875rem, 1.1rem + 0.3vw, 1.375rem); /* 19-22px */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);  /* 17-20px */
+  --fs-body: 1.0625rem;  /* 17px */
+  --fs-small: 0.9375rem; /* 15px */
+  --fs-label: 0.8125rem; /* 13px */
+
+  --lh-tight: 1.06;
+  --lh-heading: 1.14;
+  --lh-body: 1.62;
+
+  /* Space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section-pad: clamp(4rem, 2.75rem + 4.5vw, 7.5rem);
+
+  /* Layout */
+  --container: 1320px;
+  --gutter: clamp(1.125rem, 0.4rem + 3.2vw, 4rem);   /* ~18px phone, ~31px tablet, ~52px at 1440, 64px max */
+  --grid-gap: clamp(2rem, 1rem + 2.5vw, 3.5rem);    /* column gap for every two-column section (32-56px) */
+  --stack-gap: clamp(2rem, 1.5rem + 2vw, 3rem);     /* gap when those columns stack */
+  --header-h: 64px;                 /* height of the floating header bar */
+  --header-space: 92px;             /* bar + its top offset, reserved above page content */
+  --panel-inset: 12px;              /* gap between rounded section panels and the viewport edge */
+  --header-nest: 12px;              /* band of hero frame visible around the header bar at the top */
+
+  /* Shape: controlled softness. One scale, used everywhere. */
+  --r-xs: 8px;    /* chips, small markers */
+  --r-sm: 12px;   /* buttons, inputs, icon tiles */
+  --r-md: 20px;   /* standard cards */
+  --r-lg: 28px;   /* feature cards, large images */
+  --r-xl: 36px;   /* section panels */
+  --radius-control: var(--r-sm);
+
+  /* Elevation (tinted to charcoal, never pure black) */
+  --shadow-sm: 0 1px 2px rgb(23 25 28 / 0.05), 0 2px 6px -2px rgb(23 25 28 / 0.06);
+  --shadow-md: 0 14px 34px -16px rgb(23 25 28 / 0.22), 0 2px 6px -3px rgb(23 25 28 / 0.08);
+  --shadow-lg: 0 30px 70px -28px rgb(23 25 28 / 0.38), 0 6px 18px -10px rgb(23 25 28 / 0.18);
+  --shadow-blue: 0 14px 30px -14px rgb(7 86 181 / 0.65);
+
+  /* Motion: hover 180-350ms, menus ~240ms, reveals short and once. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-med: 280ms;
+  --dur-slow: 650ms;
+
+  /* Layers */
+  --z-header: 50;
+  --z-action-bar: 40;
+  --z-menu: 60;
+  --z-consent: 70;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 58px;
+    --header-space: 78px;
+    --panel-inset: 8px;
+    --header-nest: 8px;
+    --r-lg: 22px;
+    --r-xl: 26px;
+  }
+}

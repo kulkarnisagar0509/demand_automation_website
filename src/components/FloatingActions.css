@@ -1,0 +1,102 @@
+/* Marks "one screen down" for the back-to-top button. */
+.float-sentinel {
+  position: absolute;
+  top: 100vh;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.float-btn {
+  --float-edge: clamp(14px, 1rem + 0.5vw, 24px);
+  --float-bottom: calc(var(--float-edge) + env(safe-area-inset-bottom));
+  position: fixed;
+  bottom: var(--float-bottom);
+  z-index: var(--z-action-bar);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 14px 30px -12px rgb(23 25 28 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.08) inset;
+  text-decoration: none;
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    opacity var(--dur-med) ease,
+    bottom var(--dur-med) var(--ease-out),
+    background-color var(--dur-fast) ease;
+}
+
+/* WhatsApp: a circle with the official white mark on WhatsApp's own green (#25D366), as the
+   client asked, so the button is instantly recognisable. */
+.float-btn--wa {
+  left: var(--float-edge);
+  background: #25D366;
+  color: var(--color-white);
+}
+
+.float-btn--wa:hover,
+.float-btn--wa:focus-visible {
+  color: var(--color-white);
+  background: #1DA851;
+}
+
+@media (hover: hover) {
+  .float-btn--wa:hover {
+    transform: scale(1.06);
+  }
+}
+
+/* Back to top: brand blue, appears after one screen of scrolling. */
+.float-btn--top {
+  right: var(--float-edge);
+  background: var(--color-primary);
+  color: var(--color-white);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.9);
+}
+
+.float-btn--top.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.float-btn--top:hover {
+  background: var(--color-primary-hover);
+}
+
+.float-btn--top svg {
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.float-btn--top:hover svg {
+  transform: translateY(-3px);
+}
+
+.float-btn:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Phones: only the WhatsApp button, smaller, in the bottom-right corner. */
+@media (max-width: 767px) {
+  .float-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .float-btn--wa {
+    left: auto;
+    right: var(--float-edge);
+  }
+
+  .float-btn--top {
+    display: none;
+  }
+}

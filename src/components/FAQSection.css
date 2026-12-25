@@ -1,0 +1,169 @@
+.faq__layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.faq__call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: var(--space-5);
+}
+
+.faq__call a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--color-primary);
+  font-weight: 640;
+  font-stretch: var(--stretch-ui);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: rgb(7 86 181 / 0.3);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--dur-fast) ease;
+}
+
+.faq__call a:hover {
+  text-decoration-color: currentColor;
+}
+
+.faq__all {
+  margin-top: var(--space-5);
+}
+
+/* Ruled list: hairlines between questions, a blue bar marks the open one. */
+.faq__list {
+  border-top: 1px solid var(--color-border);
+}
+
+.faq__item {
+  position: relative;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.faq__item.is-open::before {
+  transform: scaleX(1);
+}
+
+.faq__heading {
+  font-size: inherit;
+}
+
+.faq__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 76px;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  color: var(--color-heading);
+  font-size: var(--fs-h3);
+  font-weight: 650;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.3;
+  text-align: left;
+  transition: color var(--dur-fast) ease;
+}
+
+.faq__trigger:hover {
+  color: var(--color-primary);
+}
+
+.faq__trigger:focus-visible {
+  outline-offset: 2px;
+}
+
+.faq__icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  color: var(--color-heading);
+  transition: transform var(--dur-med) var(--ease-out), background-color var(--dur-med) ease, color var(--dur-med) ease;
+}
+
+.faq__item.is-open .faq__icon {
+  transform: rotate(45deg);
+  background: var(--color-primary);
+  box-shadow: none;
+  color: var(--color-white);
+}
+
+.faq__trigger:hover .faq__icon {
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+  color: var(--color-primary);
+}
+
+.faq__item.is-open .faq__trigger:hover .faq__icon {
+  color: var(--color-white);
+}
+
+/* Height animation without measuring: grid rows go from 0fr to 1fr.
+   Collapsed answers are visibility:hidden so they leave the accessibility tree. */
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--dur-med) var(--ease-out), visibility 0s linear var(--dur-med);
+}
+
+.faq__item.is-open .faq__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 340ms var(--ease-out), visibility 0s;
+}
+
+.faq__panel-inner {
+  overflow: hidden;
+}
+
+.faq__panel-inner p {
+  padding: 0 52px 24px 0;
+  max-width: 64ch;
+  color: var(--color-body);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 200ms ease, transform var(--dur-med) var(--ease-out);
+}
+
+.faq__item.is-open .faq__panel-inner p {
+  opacity: 1;
+  transform: none;
+  transition-delay: 80ms;
+}
+
+@media (min-width: 1024px) {
+  .faq__layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--grid-gap);
+    align-items: start;
+  }
+
+  .faq__intro {
+    position: sticky;
+    top: calc(var(--header-space) + 32px);
+  }
+}

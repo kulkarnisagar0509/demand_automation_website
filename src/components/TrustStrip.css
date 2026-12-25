@@ -1,0 +1,142 @@
+/* Company facts: one continuous band under the hero. Text groups sit between hairline rules,
+   divided by thin vertical lines on wide screens; on phones they wrap into a 2-column grid. */
+.facts {
+  margin-top: clamp(1.25rem, 0.75rem + 1.5vw, 2rem);
+}
+
+.facts__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--color-border);
+}
+
+.facts__item {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 0;
+}
+
+.facts__item:nth-child(even) {
+  padding-left: 16px;
+  border-left: 1px solid var(--color-border);
+}
+
+.facts__item:nth-child(n + 3) {
+  border-top: 1px solid var(--color-border);
+}
+
+.facts__label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.facts__label svg {
+  flex: none;
+  color: var(--color-gold);
+}
+
+.facts__value {
+  color: var(--color-heading);
+  font-size: 1rem;
+  font-weight: 640;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.facts__mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0.02em;
+}
+
+.facts__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-heading);
+  text-decoration: underline;
+  text-decoration-color: rgb(7 86 181 / 0.35);
+  text-underline-offset: 0.25em;
+  transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease;
+}
+
+.facts__link svg {
+  color: var(--color-primary);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.facts__link:hover {
+  color: var(--color-primary);
+  text-decoration-color: var(--color-primary);
+}
+
+.facts__link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 479px) {
+  .facts__value {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .facts__list {
+    grid-template-columns: repeat(var(--count), auto);
+    justify-content: space-between;
+  }
+
+  .facts__item {
+    padding: 20px 0;
+  }
+
+  .facts__item:nth-child(n) {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  /* Dividers sit midway between groups so the band reads as one line of facts. */
+  .facts__item + .facts__item {
+    position: relative;
+  }
+
+  .facts__item + .facts__item::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--facts-gap, 0px) * -0.5);
+    top: 22%;
+    bottom: 22%;
+    width: 1px;
+    background: var(--color-border);
+  }
+
+  .facts__list {
+    --facts-gap: clamp(2rem, 4vw, 4.5rem);
+    column-gap: var(--facts-gap);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .facts {
+    animation: facts-in 700ms ease 450ms both;
+  }
+}
+
+@keyframes facts-in {
+  from {
+    opacity: 0;
+  }
+}

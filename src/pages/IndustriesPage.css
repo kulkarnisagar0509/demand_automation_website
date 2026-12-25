@@ -1,0 +1,109 @@
+/* Industries: one ruled row each. Phone: photo, text, links stacked. Desktop: photo | number,
+   title, text | the solutions used, as a short link list. */
+.ind-list {
+  margin-top: clamp(2rem, 1.25rem + 2.5vw, 3.5rem);
+  border-top: 2px solid var(--color-heading);
+}
+
+.ind-row {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ind-row__photo {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-md);
+}
+
+.ind-row__no {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.ind-row__title {
+  margin-top: var(--space-2);
+  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+  font-weight: 720;
+  font-stretch: var(--stretch-display);
+  line-height: 1.16;
+}
+
+.ind-row__text {
+  margin-top: var(--space-3);
+  max-width: 46ch;
+}
+
+.ind-row__label {
+  color: var(--color-muted);
+}
+
+.ind-row__links ul {
+  margin-top: var(--space-2);
+}
+
+.ind-row__links li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.ind-row__links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  color: var(--color-heading);
+  font-weight: 620;
+  font-stretch: var(--stretch-ui);
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+
+.ind-row__links svg {
+  flex: none;
+  color: var(--color-muted);
+  transition: transform var(--dur-med) var(--ease-out), color var(--dur-fast) ease;
+}
+
+.ind-row__links a:hover {
+  color: var(--color-primary);
+}
+
+.ind-row__links a:hover svg {
+  color: var(--color-primary);
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 700px) and (max-width: 1023px) {
+  .ind-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: var(--grid-gap);
+  }
+
+  .ind-row__links {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ind-row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 3fr);
+    column-gap: var(--grid-gap);
+    align-items: start;
+  }
+
+  .ind-row__photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .ind-row__body {
+    padding-top: var(--space-2);
+  }
+
+  .ind-row__links {
+    padding-top: var(--space-3);
+  }
+}

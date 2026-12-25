@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const [url, code] = process.argv.slice(2);
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
+const page = await browser.newPage();
+await page.setViewport({ width: +(process.env.W || 1440), height: +(process.env.H || 900) });
+page.on('pageerror', (e) => console.log('pageerror', e.message));
+await page.goto(url, { waitUntil: 'networkidle0' });
+const fn = new Function(`return (async () => { ${code} })()`);
+console.log(JSON.stringify(await page.evaluate(fn), null, 1));
+await browser.close();

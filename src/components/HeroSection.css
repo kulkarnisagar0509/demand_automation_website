@@ -1,0 +1,218 @@
+/* Signature hero: one charcoal frame. On desktop the photo fills the frame's right side edge to
+   edge and fades into the charcoal behind the copy; on smaller screens it runs full-bleed under
+   the copy and fades upward. The floating header sits over the frame's top. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--panel-inset);
+  overflow: hidden;
+  background: var(--color-charcoal);
+  color: var(--color-dark-text-soft);
+}
+
+.hero__body {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--header-space) + clamp(1.25rem, 0.75rem + 1.5vw, 2rem));
+  padding-bottom: var(--space-6);
+}
+
+/* Copy */
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-5);
+  color: var(--color-dark-text-soft);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  color: var(--color-white);
+  font-size: var(--fs-display);
+  font-weight: 760;
+  font-stretch: var(--stretch-display);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .hero__title {
+    max-width: 22ch;
+  }
+}
+
+.hero__lead {
+  margin-top: var(--space-5);
+  max-width: 46ch;
+  color: var(--color-dark-text-soft);
+  font-size: var(--fs-lead);
+  line-height: 1.58;
+}
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--space-6);
+}
+
+/* Photo: full-bleed band under the copy on phones and tablets. */
+.hero__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin-top: calc(var(--space-6) * -1);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 26%);
+}
+
+.hero__photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* Blue light from the brand colour, laid over the photo's inner edge. */
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(70% 60% at 0% 100%, rgb(7 86 181 / 0.32), transparent 70%);
+}
+
+@media (min-width: 640px) {
+  .hero__media {
+    aspect-ratio: 15 / 8;
+  }
+}
+
+/* Tablets and small laptops: a wider, shorter photo band keeps the stacked frame compact. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hero__media {
+    aspect-ratio: 9 / 4;
+  }
+}
+
+/* Desktop (1200px+, where the photo column stays landscape): copy on the left ~45%, photo filling the right ~58% of the frame (they overlap
+   inside the fade), frame height 560-600px depending on viewport height. */
+@media (min-width: 1200px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, 66vh, 600px);
+  }
+
+  .hero__body {
+    padding-top: calc(var(--header-space) + 1.25rem);
+    padding-bottom: 2.75rem;
+  }
+
+  .hero__content {
+    max-width: min(50%, 680px);
+  }
+
+  .hero__media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 58%;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+
+  .hero__media {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.5) 18%, #000 42%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.5) 18%, #000 42%);
+  }
+
+  /* Darken the top edge slightly so the white header bar has a calm backdrop. */
+  .hero__media::after {
+    background:
+      linear-gradient(180deg, rgb(23 25 28 / 0.45) 0%, transparent 22%),
+      radial-gradient(60% 70% at 0% 100%, rgb(7 86 181 / 0.3), transparent 70%);
+  }
+
+  .hero__photo .photo__stock {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+/* Phones: the photo leads, directly under the header bar, and fades downward into the copy. */
+@media (max-width: 767px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__media {
+    order: -1;
+    aspect-ratio: 4 / 3;
+    margin-top: var(--header-space);
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  }
+
+  .hero__media::after {
+    background: radial-gradient(70% 60% at 0% 0%, rgb(7 86 181 / 0.28), transparent 70%);
+  }
+
+  .hero__photo .photo__stock {
+    top: 12px;
+    right: 12px;
+    bottom: auto;
+  }
+
+  .hero__body {
+    margin-top: calc(var(--space-5) * -1);
+    padding-top: 0;
+    padding-bottom: var(--space-7, 3rem);
+  }
+}
+
+/* Phones: full-width buttons. */
+@media (max-width: 767px) {
+  .hero__ctas {
+    margin-top: var(--space-5);
+    gap: 10px;
+  }
+
+  .hero__ctas .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Entrance: copy settles in sequence while the photo eases into focus. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 700ms var(--ease-out) both;
+    animation-delay: calc(80ms + var(--d, 0) * 80ms);
+  }
+
+  .hero__photo img {
+    animation: hero-photo 1400ms var(--ease-out) backwards;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes hero-photo {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}

@@ -1,0 +1,542 @@
+/* Inner-page sections. Same system as the homepage: open white sections and inset rounded
+   panels, structure from hairlines, numbers and type rather than boxed cards. */
+.ip {
+  position: relative;
+  isolation: isolate;
+  /* clip, not hidden: hidden would break the sticky headings below. */
+  overflow: clip;
+}
+
+/* Two open white sections in a row get a hairline between them. */
+.ip:not(.panel) + .ip:not(.panel) .ip__layout {
+  padding-top: var(--section-pad);
+  border-top: 1px solid var(--color-border);
+}
+
+.ip:not(.panel) + .ip:not(.panel) {
+  padding-top: 0;
+}
+
+.ip__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(45% 70% at 100% 100%, rgb(7 86 181 / 0.26), transparent 65%);
+}
+
+.ip__layout {
+  display: grid;
+  gap: var(--stack-gap);
+}
+
+.ip__title {
+  max-width: 20ch;
+}
+
+.ip__intro {
+  max-width: 52ch;
+}
+
+.on-dark .ip__intro {
+  color: var(--color-dark-text-soft);
+}
+
+@media (min-width: 1024px) {
+  .ip__layout--split,
+  .ip__layout--media {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--grid-gap);
+    align-items: start;
+  }
+
+  .ip__layout--split .ip__head {
+    position: sticky;
+    top: calc(var(--header-space) + 32px);
+  }
+
+  /* Prose with a figure: heading and text on the left, the figure on the right. */
+  .ip__layout--media {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .ip__layout--media .ip__body {
+    display: contents;
+  }
+
+  .ip__layout--media .ip__head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ip__layout--media .ip-prose {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ip__layout--media .ip-figure {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
+
+/* Prose */
+.ip-prose {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 62ch;
+}
+
+.ip-prose p:first-child {
+  color: var(--color-heading);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+.on-dark .ip-prose p:first-child {
+  color: var(--color-dark-text);
+}
+
+.ip__layout--media .ip-prose {
+  margin-top: calc(var(--stack-gap) * -0.5);
+}
+
+.ip-figure {
+  margin: 0;
+  padding: 10px;
+}
+
+.ip-figure__frame {
+  position: relative;
+}
+
+.ip-figure__photo {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-lg);
+}
+
+/* Numbers in mono, shared by every list on these pages. */
+.ip-num {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.on-dark .ip-num {
+  color: var(--color-gold);
+}
+
+/* Checks: numbered rows between hairlines. */
+.ip-checks {
+  border-top: 2px solid var(--color-heading);
+}
+
+.ip-checks__item {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-block: clamp(1rem, 0.8rem + 0.6vw, 1.375rem);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-heading);
+  font-size: var(--fs-lead);
+  font-weight: 560;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.4;
+}
+
+/* Steps: a connected sequence of numbered stages. */
+.ip-steps {
+  display: grid;
+  gap: 0;
+  counter-reset: step;
+}
+
+.ip-step {
+  align-content: start;
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  column-gap: var(--space-4);
+  padding-bottom: var(--space-6);
+}
+
+/* Vertical connector on phones and tablets. */
+.ip-step::before {
+  content: '';
+  position: absolute;
+  left: 25px;
+  top: 52px;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.ip-step:last-child {
+  padding-bottom: 0;
+}
+
+.ip-step:last-child::before {
+  display: none;
+}
+
+.ip-step__marker {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  transition: background-color var(--dur-med) ease, color var(--dur-med) ease;
+}
+
+.ip-step:hover .ip-step__marker {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.ip-step__title {
+  padding-top: 12px;
+  font-size: var(--fs-h3);
+}
+
+.ip-step__text {
+  margin-top: var(--space-2);
+  max-width: 40ch;
+}
+
+.ip-step__text--only {
+  margin-top: 0;
+  padding-top: 13px;
+  color: var(--color-heading);
+  font-weight: 560;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.45;
+}
+
+@media (min-width: 1024px) {
+  .ip-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-7) var(--grid-gap);
+  }
+
+  .ip-step {
+    grid-template-columns: 1fr;
+    padding-bottom: 0;
+  }
+
+  /* Horizontal connector from each marker to the next one in its row. */
+  .ip-step::before {
+    left: 60px;
+    right: calc(var(--grid-gap) * -1);
+    top: 25px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+
+  .ip-step:nth-child(3n)::before {
+    display: none;
+  }
+
+  .ip-step__marker {
+    grid-row: auto;
+    margin-bottom: var(--space-4);
+  }
+
+  .ip-step__title,
+  .ip-step__text--only {
+    padding-top: 0;
+  }
+}
+
+/* Four steps fit one row; five or six wrap as three per row. */
+@media (min-width: 1024px) {
+  .ip-steps--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ip-steps--four .ip-step:nth-child(3n)::before {
+    display: block;
+  }
+
+  .ip-steps--four .ip-step:last-child::before {
+    display: none;
+  }
+}
+
+/* Specs: label / value rows. */
+.ip-specs {
+  margin: 0;
+  border-top: 2px solid var(--color-heading);
+}
+
+.ip-specs__row {
+  display: grid;
+  gap: var(--space-1) var(--space-5);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ip-specs dt {
+  color: var(--color-muted);
+}
+
+.ip-specs dd {
+  margin: 0;
+  color: var(--color-heading);
+  font-weight: 520;
+}
+
+@media (min-width: 640px) {
+  .ip-specs__row {
+    grid-template-columns: 11rem 1fr;
+    align-items: baseline;
+  }
+}
+
+/* Table (options with a header row). */
+.ip-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--color-heading);
+}
+
+.ip-table thead th {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+  text-align: left;
+}
+
+.ip-table tbody th,
+.ip-table td {
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ip-table tbody th {
+  width: 42%;
+  color: var(--color-heading);
+  font-weight: 650;
+  font-stretch: var(--stretch-ui);
+}
+
+@media (max-width: 559px) {
+  .ip-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .ip-table tr {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .ip-table tbody th,
+  .ip-table td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* Grid: ruled items in columns, no boxes. */
+.ip-grid {
+  display: grid;
+  gap: 0 var(--grid-gap);
+}
+
+.ip-grid__item {
+  padding-block: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.ip-grid__title {
+  margin-top: var(--space-3);
+  font-size: var(--fs-h3);
+}
+
+.ip-grid__text {
+  margin-top: var(--space-2);
+  max-width: 46ch;
+}
+
+/* Phones: number beside the title, so each item stays compact. */
+@media (max-width: 699px) {
+  .ip-grid__item {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    align-items: baseline;
+    padding-block: var(--space-4) var(--space-5);
+  }
+
+  .ip-grid__item > .draft {
+    display: contents;
+  }
+
+  .ip-grid__title {
+    margin-top: 0;
+  }
+
+  .ip-grid__text {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 700px) {
+  .ip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .ip-grid--dense {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ip-grid:not(.ip-grid--dense) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ip-grid:not(.ip-grid--dense):has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Benefits on the dark panel: gold check marks between fine rules. */
+.ip-benefits {
+  border-top: 1px solid var(--color-dark-line);
+}
+
+.ip-benefits__item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  padding-block: clamp(1rem, 0.8rem + 0.6vw, 1.375rem);
+  border-bottom: 1px solid var(--color-dark-line);
+  color: var(--color-dark-text);
+  font-size: var(--fs-lead);
+  font-weight: 540;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.45;
+}
+
+.ip-benefits__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--color-gold-tint);
+  color: var(--color-gold);
+}
+
+/* List: ruled rows with the gold triangle marker. */
+.ip-list {
+  display: grid;
+  gap: 0 var(--grid-gap);
+  border-top: 2px solid var(--color-heading);
+}
+
+.ip-list__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-heading);
+  font-weight: 540;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.45;
+}
+
+.ip-list__item .tri {
+  transform: translateY(-1px);
+}
+
+@media (min-width: 700px) {
+  .ip-list--cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Link rows to other pages. */
+.ip-links {
+  display: grid;
+  gap: 0 var(--grid-gap);
+  border-top: 2px solid var(--color-heading);
+}
+
+.ip-links__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  min-height: 84px;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ip-links__row--plain {
+  grid-template-columns: 1fr auto;
+}
+
+.ip-links__text {
+  display: grid;
+  gap: 2px;
+}
+
+.ip-links__title {
+  color: var(--color-heading);
+  font-size: var(--fs-h3);
+  font-weight: 680;
+  font-stretch: var(--stretch-ui);
+  line-height: 1.25;
+  transition: color var(--dur-fast) ease;
+}
+
+.ip-links__desc {
+  color: var(--color-body);
+  font-size: var(--fs-small);
+}
+
+.ip-links__arrow {
+  color: var(--color-muted);
+  transition: transform var(--dur-med) var(--ease-out), color var(--dur-fast) ease;
+}
+
+.ip-links__row:hover .ip-links__title,
+.ip-links__row:hover .ip-links__arrow {
+  color: var(--color-primary);
+}
+
+.ip-links__row:hover .ip-links__arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (min-width: 900px) {
+  .ip-links--cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,231 @@
+/* Inner-page header: the homepage hero frame at a smaller scale. The floating header bar nests
+   in its top edge; the photo (when present) fills the right side on desktop and leads above
+   the copy on phones, fading into the charcoal in both cases. */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--panel-inset);
+  overflow: hidden;
+  background: var(--color-charcoal);
+  color: var(--color-dark-text-soft);
+}
+
+.page-hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(55% 75% at 100% 0%, rgb(7 86 181 / 0.32), transparent 65%);
+}
+
+.page-hero--media .page-hero__glow {
+  background: radial-gradient(50% 70% at 0% 100%, rgb(7 86 181 / 0.26), transparent 65%);
+}
+
+.page-hero__body {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--header-space) + clamp(1.5rem, 1rem + 2vw, 2.75rem));
+  padding-bottom: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+}
+
+/* Breadcrumb trail */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-dark-text-faint);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--color-dark-text-soft);
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+
+.crumbs a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.crumbs svg {
+  color: var(--color-dark-text-faint);
+}
+
+.crumbs [aria-current='page'] {
+  color: var(--color-dark-text-faint);
+}
+
+.page-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-5);
+  color: var(--color-dark-text-soft);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-hero__title {
+  margin-top: var(--space-4);
+  max-width: 20ch;
+  color: var(--color-white);
+  font-size: var(--fs-h1);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.page-hero__eyebrow + .page-hero__title {
+  margin-top: var(--space-3);
+}
+
+.page-hero__lead {
+  margin-top: var(--space-5);
+  max-width: 54ch;
+  color: var(--color-dark-text-soft);
+  font-size: var(--fs-lead);
+  line-height: 1.58;
+}
+
+.page-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--space-6);
+}
+
+/* Photo: band under the copy on tablets, fading upward. */
+.page-hero__media {
+  position: relative;
+  aspect-ratio: 9 / 4;
+  margin-top: calc(var(--space-6) * -1);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
+}
+
+.page-hero__photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* Desktop: copy on the left, photo filling the right half of the frame. */
+@media (min-width: 1100px) {
+  .page-hero--media {
+    display: flex;
+    align-items: center;
+    min-height: clamp(480px, 58vh, 540px);
+  }
+
+  .page-hero--media .page-hero__body {
+    padding-bottom: 3rem;
+  }
+
+  .page-hero--media .page-hero__body > * {
+    max-width: min(52%, 640px);
+  }
+
+  .page-hero__media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 54%;
+    margin: 0;
+    aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.5) 20%, #000 46%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.5) 20%, #000 46%);
+  }
+
+  .page-hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(23 25 28 / 0.45) 0%, transparent 24%);
+  }
+
+  .page-hero__photo .photo__stock {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+/* Phones: the photo leads, directly under the header bar, and fades down into the copy. */
+@media (max-width: 767px) {
+  .page-hero--media {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-hero--media .page-hero__media {
+    order: -1;
+    aspect-ratio: 16 / 10;
+    margin-top: var(--header-space);
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+
+  .page-hero--media .page-hero__photo .photo__stock {
+    top: 12px;
+    right: 12px;
+    bottom: auto;
+  }
+
+  .page-hero--media .page-hero__body {
+    margin-top: calc(var(--space-5) * -1);
+    padding-top: 0;
+  }
+
+  .page-hero__actions {
+    gap: 10px;
+    margin-top: var(--space-5);
+  }
+
+  .page-hero__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ph-in {
+    animation: ph-in 650ms var(--ease-out) both;
+    animation-delay: calc(60ms + var(--d, 0) * 70ms);
+  }
+
+  .page-hero__photo img {
+    animation: ph-photo 1300ms var(--ease-out) backwards;
+  }
+}
+
+@keyframes ph-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes ph-photo {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}

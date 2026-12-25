@@ -1,0 +1,59 @@
+.action-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .action-bar {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: var(--z-action-bar);
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 18px;
+    background: var(--color-charcoal);
+    box-shadow: 0 18px 40px -16px rgb(23 25 28 / 0.7);
+    opacity: 0;
+    transform: translateY(calc(100% + 20px));
+    transition: transform 360ms var(--ease-out), opacity 240ms ease;
+  }
+
+  .action-bar.is-shown {
+    opacity: 1;
+    transform: none;
+  }
+
+  .action-bar__item {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 50px;
+    padding: 0 var(--space-2);
+    border-radius: var(--r-sm);
+    background: rgb(255 255 255 / 0.07);
+    color: var(--color-white);
+    font-size: 0.9375rem;
+    font-weight: 620;
+    font-stretch: var(--stretch-ui);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .action-bar__item:hover {
+    color: var(--color-white);
+  }
+
+  .action-bar__item--primary {
+    flex: 1.5;
+    background: var(--color-primary);
+  }
+
+  .action-bar :focus-visible {
+    outline-color: var(--color-gold);
+    outline-offset: -3px;
+  }
+}

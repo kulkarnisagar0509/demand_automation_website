@@ -1,0 +1,76 @@
+/* About: photo and content stacked on phones; a balanced 50 / 50 split on desktop with the
+   photo at 4:3 so it carries as much weight as the copy beside it. */
+.about__layout {
+  display: grid;
+  gap: var(--stack-gap);
+}
+
+.about__figure {
+  position: relative;
+}
+
+.about__photo {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-lg);
+}
+
+.about__lead {
+  margin-top: var(--space-4);
+  max-width: 52ch;
+  color: var(--color-heading);
+  font-size: var(--fs-lead);
+  font-weight: 560;
+  line-height: 1.5;
+}
+
+.about__text {
+  margin-top: var(--space-4);
+  max-width: 60ch;
+  color: var(--color-body);
+}
+
+/* Values: a 2 x 2 grid of short statements under one heavy rule. */
+.about__values {
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 2px solid var(--color-charcoal);
+}
+
+.about__value-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.about__value-title .tri {
+  font-size: 0.875rem;
+}
+
+.about__value p {
+  margin-top: 6px;
+  color: var(--color-body);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.about__more {
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .about__values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .about__layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    align-items: center;
+  }
+}

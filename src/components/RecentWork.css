@@ -1,0 +1,39 @@
+.recent-work__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.recent-work__grid {
+  display: grid;
+  gap: var(--space-7) var(--space-6);
+  margin-top: clamp(2rem, 1.25rem + 2.5vw, 3.5rem);
+}
+
+.project__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: var(--space-4);
+}
+
+.project__industry {
+  color: var(--color-muted);
+  margin-bottom: var(--space-2);
+}
+
+.project__scope {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 900px) {
+  .recent-work__grid {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+}
+
+.project__image {
+  border-radius: var(--r-md);
+}
